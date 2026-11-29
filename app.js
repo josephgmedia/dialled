@@ -1058,6 +1058,18 @@ $('#home-compare').onclick=()=>{
   $('#comparison').innerHTML='<table><thead><tr><th>Setting</th><th>Previous</th><th>Latest</th></tr></thead><tbody>'+labels.map(([key,label,unit])=>'<tr><th>'+label+'</th>'+entries.map(item=>'<td>'+safe(item[key]==null||item[key]===''?'—':item[key])+(item[key]!=null&&item[key]!==''?unit:'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   show('compare');
 };
+function updateGrinder(){
+  const inputs=['grinder-time','grinder-measured','grinder-target'].map(id=>$('#'+id));
+  const [seconds,measured,target]=inputs.map(input=>Number(input.value));
+  const complete=inputs.every(input=>input.value.trim()!=='');
+  const valid=complete&&inputs.every(input=>input.validity.valid)&&[seconds,measured,target].every(value=>Number.isFinite(value)&&value>0);
+  const result=seconds*target/measured;
+  const inRange=valid&&result>=0.1&&result<=300;
+  $('#grinder-result').textContent=inRange?result.toFixed(1)+' s':'—';
+  const change=result-seconds;
+  $('#grinder-change').textContent=!complete?'Enter all three values to calculate your adjustment.':!valid?'Use a time from 0.1–300 s and weights from 0.1–200 g.':!inRange?'The suggested time is outside 0.1–300 s. Check your measurements.':Math.abs(change)<0.05?'Your measured dose already matches the target.':(change>0?'Increase':'Decrease')+' your timer by '+Math.abs(change).toFixed(1)+' s, from '+seconds.toFixed(1)+' s to '+result.toFixed(1)+' s.';
+}
+for(const id of ['grinder-time','grinder-measured','grinder-target'])$('#'+id).addEventListener('input',updateGrinder);
 function updateCalculator(){
   const dose=Number($('#calc-dose').value),ratio=Number($('#calc-ratio').value);
   const valid=Number.isFinite(dose)&&Number.isFinite(ratio)&&dose>=1&&dose<=100&&ratio>=.5&&ratio<=30;
