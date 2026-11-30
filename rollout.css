@@ -10,7 +10,7 @@ body { font-size:16px; }
 .home-intro>p { margin-top:10px; color:var(--quiet); font-size:15px; line-height:1.5; }
 .home-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
 .home-actions .btn { min-height:50px; font-size:16px; }
-.home-tools { display:flex; border-bottom:1px solid var(--line); margin-top:14px; }
+.home-tools { display:flex; border-bottom:1px solid var(--line); margin-top:30px; padding-bottom:8px; }
 .home-tools button { flex:1; border:0; background:none; color:var(--ink); min-height:48px; font-size:14px; padding:12px 4px; }
 .home-tools button+button { border-left:1px solid var(--line); }
 .home-last { padding:22px 0 0; }
@@ -44,6 +44,25 @@ body { font-size:16px; }
 .calculator-output output { font:400 52px/1 var(--serif); font-variant-numeric:tabular-nums; }
 .calculator-output span { color:var(--quiet); }
 .calculator .button-row { margin-top:24px; }
+.fields > .field,.stage-fields > label,.session-selection > div { min-width:0; }
+.field input,.field select,.field textarea { max-width:100%; min-height:48px; box-sizing:border-box; }
+.field input[type=date] { display:block; min-width:0; width:100%; appearance:none; -webkit-appearance:none; }
+.field input[type=date]::-webkit-date-and-time-value { min-width:0; text-align:left; }
+.field input[type=file] { overflow:hidden; }
+.field label,.field small,.recipe-row > div { overflow-wrap:anywhere; min-width:0; }
+.ui-arrow { font-family:Arial,sans-serif; font-variant-emoji:text; display:inline-block; line-height:1; margin-left:.15em; }
+.calculator-output { flex-wrap:wrap; }
+.home-tools button { min-width:0; line-height:1.4; }
+@media(max-width:480px) {
+  #coffee-form .fields { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .session-selection { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .featured-copy .button-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .featured-copy .button-row .btn { min-width:0; padding-inline:12px; }
+}
+@media(max-width:380px) {
+  .account-link { width:44px; justify-content:center; font-size:0; gap:0; }
+  .account-link svg { flex:none; }
+}
 #comparison table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; line-height:1.5; }
 #comparison th,#comparison td { text-align:left; vertical-align:top; padding:14px 10px 14px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
 #comparison thead th { color:var(--quiet); font-size:13px; font-weight:500; }

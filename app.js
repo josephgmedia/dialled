@@ -21,7 +21,7 @@ import {draftElapsed} from './draft.js';
   $('#hero-description').textContent=c?[methodLabel(c),c.serve,c.origin,c.process].filter(Boolean).join(' · '):'Add a coffee to start recording brews.';
   $('#day-label').textContent=b?.roastDate?'Roasted '+format(b.roastDate,true)+' · Day '+age(b):'';
   $('#hero-bag').innerHTML=art(c);
-  $('#hero-brew').textContent=c?'Brew now ↗':'Add coffee';
+  $('#hero-brew').innerHTML=c?'Brew now <span class="ui-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span>':'Add coffee';
   $('#hero-brew').dataset.page=c?'session':'editor';
   $('#hero-star').hidden=!c;
   $('#hero-star').textContent=c?.favorite?'♥ Favourite':'♡ Favourite';
