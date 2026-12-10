@@ -36,7 +36,7 @@ export function initBagImages() {
     cache.set(source,task);return task;
   }
   function prepare(img){
-    if(img.dataset.bagPrepared)return;
+    if(img.dataset.bagPrepared||img.dataset.bagFramed==='true')return;
     img.dataset.bagPrepared='true';const source=img.src;
     trimmed(source).then(result=>{if(img.isConnected&&img.src===source)img.src=result;});
   }

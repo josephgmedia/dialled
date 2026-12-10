@@ -48,6 +48,19 @@ body { font-size:16px; }
 .calculator-output output { font:400 52px/1 var(--serif); font-variant-numeric:tabular-nums; }
 .calculator-output span { color:var(--quiet); }
 .calculator .button-row { margin-top:24px; }
+.photo-adjust { align-self:flex-start; }
+.photo-editor { margin-top:14px; border-top:1px solid var(--line); padding-top:22px; }
+.photo-editor[hidden] { display:none; }
+.photo-editor h3 { font:400 28px/1.15 var(--serif); }
+.photo-editor p { font-size:14px; line-height:1.5; margin:10px 0 16px; }
+.photo-editor canvas { display:block; width:min(100%,300px); height:auto; aspect-ratio:3/4; margin:18px auto; background:var(--olive); border-radius:12px; touch-action:none; cursor:grab; }
+.photo-editor canvas:active { cursor:grabbing; }
+.photo-sliders { display:grid; gap:14px; }
+.photo-editor label { display:grid; gap:8px; font-weight:400; }
+.photo-editor input[type=range] { padding:0; min-height:36px; border:0; accent-color:var(--olive); }
+.photo-editor details { margin-top:18px; padding-block:12px; border-block:1px solid var(--line); }
+.photo-editor summary { cursor:pointer; min-height:32px; }
+.photo-editor .button-row { margin-top:20px; flex-wrap:wrap; gap:10px; }
 .fields > .field,.stage-fields > label,.session-selection > div { min-width:0; }
 .field input,.field select,.field textarea { max-width:100%; min-height:48px; box-sizing:border-box; }
 .field input[type=date] { display:block; min-width:0; width:100%; appearance:none; -webkit-appearance:none; }
