@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/rollout.css"></head><body><main class="shell"><h1>Bag sizing check</h1><div class="coffee-grid" style="max-width:600px;grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="card-stage" style="--tone:#414934"><div class="bag-object" id="tight"></div></div><p>Tight image</p></div><div><div class="card-stage" style="--tone:#414934"><div class="bag-object" id="padded"></div></div><p>Extra transparent margin</p></div></div></main><script type="module">
+import {initBagImages} from '/bag-images.js';
+initBagImages();
+const source=new Image();source.src='/assets/golden-brown-bag.png';await source.decode();
+for(const [id,padding] of [['tight',0],['padded',180]]){
+ const canvas=document.createElement('canvas');canvas.width=source.naturalWidth+padding*2;canvas.height=source.naturalHeight+padding*2;
+ canvas.getContext('2d').drawImage(source,padding,padding);
+ const img=new Image();img.alt=id+' bag';img.src=canvas.toDataURL();document.getElementById(id).append(img);
+}
+</script></body></html>
