@@ -49,6 +49,11 @@ body { font-size:16px; }
 .calculator-output span { color:var(--quiet); }
 .calculator .button-row { margin-top:24px; }
 .photo-adjust { align-self:flex-start; }
+.photo-ai { margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
+.photo-ai a { color:var(--quiet); font-size:12px; text-underline-offset:3px; }
+.photo-editor [hidden] { display:none; }
+.photo-ai [data-crop-action=ai-cancel] { display:block; margin-top:10px; }
+.photo-ai [data-crop-action=ai-cancel][hidden] { display:none; }
 .photo-editor { margin-top:14px; border-top:1px solid var(--line); padding-top:22px; }
 .photo-editor[hidden] { display:none; }
 .photo-editor h3 { font:400 28px/1.15 var(--serif); }

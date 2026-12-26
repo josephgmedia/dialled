@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/rollout.css"><title>AI cutout check</title></head><body><main style="max-width:650px;margin:auto;padding:24px"><h1>AI cutout check</h1><form id="coffee-form"><input type="color" id="tone" value="#414934" hidden><div class="field"><label for="photo">Coffee bag photo</label><input type="file" id="photo"></div></form><output id="check-result" aria-live="polite"></output><img id="result" alt="Saved AI cutout" style="max-width:300px;background:#414934"></main><script type="module">
+import {initPhotoEditor} from '/photo-editor.js';
+const img=new Image();img.src='/assets/golden-brown-bag.png';await img.decode();
+const scene=document.createElement('canvas');scene.width=700;scene.height=800;const brush=scene.getContext('2d');
+brush.fillStyle='#d4c8bc';brush.fillRect(0,0,700,800);brush.fillStyle='#6e8284';brush.fillRect(0,80,190,430);brush.fillStyle='#aa7057';brush.beginPath();brush.arc(650,630,140,0,Math.PI*2);brush.fill();
+brush.drawImage(img,200,120,300,560);
+const source=scene.toDataURL();
+initPhotoEditor({getPhoto:()=>source,onApply:async value=>{const result=document.querySelector('#result');result.src=value;await result.decode();const canvas=document.createElement('canvas');canvas.width=result.naturalWidth;canvas.height=result.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(result,0,0);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,opaque=0;for(let p=3;p<pixels.length;p+=4){if(pixels[p]<10)clear++;if(pixels[p]>245)opaque++;}document.querySelector('#check-result').textContent=JSON.stringify({transparentPixels:clear,opaquePixels:opaque,topLeftAlpha:pixels[3],centreAlpha:pixels[((280*420+210)*4)+3]});}});
+</script></body></html>

@@ -1,9 +1,21 @@
 {
-  "name":"dialled",
-  "version":"0.4.0",
-  "private":true,
-  "type":"module",
-  "scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview --host 127.0.0.1","test":"node --test tests/*.test.js"},
-  "dependencies":{"@supabase/supabase-js":"^2.0.0"},
-  "devDependencies":{"vite":"^7.0.0"}
+  "name": "dialled",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/setup-ai-assets.mjs",
+    "prebuild": "node scripts/setup-ai-assets.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0",
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
 }

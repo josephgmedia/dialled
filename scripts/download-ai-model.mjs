@@ -1,0 +1,15 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+await mkdir('public/ai',{recursive:true});
+const response=await fetch('https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx');
+if(!response.ok)throw Error('Model download failed');
+const data=Buffer.from(await response.arrayBuffer());
+if(createHash('sha256').update(data).digest('hex')!=='309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8')throw Error('Model checksum mismatch');
+await writeFile('public/ai/u2netp.onnx',data);
+const licence=await fetch('https://raw.githubusercontent.com/xuebinqin/U-2-Net/master/LICENSE');
+if(!licence.ok)throw Error('Model licence download failed');
+await writeFile('public/ai/U2NET-LICENSE.txt',await licence.text());
+console.log('Verified U2Net model downloaded ('+data.length+' bytes).');
+const runtimeLicence=await fetch('https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/LICENSE');
+if(!runtimeLicence.ok)throw Error('Runtime licence download failed');
+await writeFile('public/ai/ORT-LICENSE.txt',await runtimeLicence.text());
